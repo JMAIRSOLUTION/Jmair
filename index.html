@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JM에어솔루션 | 삼성 공식 자격 엔지니어 완전분해 살균 케어</title>
+
+    <!-- 카카오톡·문자 링크 공유 시 미리보기 정보 -->
+    <meta name="description" content="삼성 공식 설치·세척 자격 보유 대표 엔지니어 직접 시공. 냉난방기·시스템에어컨·세탁기·건조기·매립덕트 완전분해 살균 케어 및 A/S 점검.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="JM에어솔루션 | 삼성 공식 자격 엔지니어 완전분해 케어">
+    <meta property="og:description" content="벽걸이 66,000원~ · 천장형 1·2way 88,000원~ · 4way/360 130,000원~ | 10초 간편 견적 및 직통 상담 010-5642-9201">
+
+    <!-- =========================================================================
+         [★ 사장님 수정 구역 ★]
+         GitHub에서 index.html 클릭 -> 연필 아이콘(Edit)을 누르신 뒤,
+         아래 내용만 고치고 저장(Commit changes)하시면 홈페이지 전체가 자동 반영됩니다.
+    ========================================================================= -->
+    <script>
+        const SITE_CONFIG = {
+            // 1. 기본 업체 정보
+            companyName: 'JM에어솔루션',
+            badgeText: '삼성 공식 자격 엔지니어',
+            phone: '010-5642-9201',
+            serviceArea: '시흥 · 안산 · 수원 · 광명 · 안양 · 인천 · 서울 및 수도권 전 지역 신속 출장',
+
+            // [로고 이미지 설정]
+            // 로고 없이 글자만 쓰시려면 '' 그대로 두세요.
+            // 나중에 깃허브에 logo.png 파일을 올리셨다면 './logo.png' 로 적으시면 로고가 표시됩니다.
+            logoImage: '',
+
+            // 2. 표준 공정 단계
+            // 항목을 추가하거나 빼면 제목의 "5단계 표준 공정" 숫자도 자동으로 바뀝니다.
+            processSteps: [
+                '가동 상태·냉매 압력·배수 이상 사전 정밀 진단',
+                '메인보드·모터 전장부 완벽 방수 보양 작업',
+                '송풍팬·드레인 판넬·필터 완전분해 후 친환경 약품 도포',
+                '열교환기(냉각핀) 고압 세척 및 살균 스팀 케어',
+                '부품 건조 후 정밀 재조립 및 정상 시운전 점검'
+            ],
+
+            // 3. 단가표 & 10초 간편 견적 계산기 품목
+            // - 금액이 있는 품목: price에 숫자만 입력 (예: 66000)
+            // - 별도 문의 품목: price에 null 입력, note에 표기 문구 입력
+            // - 품목을 추가하려면 한 줄을 복사해서 아래에 붙여넣고 id만 안 겹치게 바꾸세요.
+            prices: [
+                { id: 'wall',    name: '벽걸이 에어컨',                price: 66000 },
+                { id: 'way12',   name: '천장형 1way / 2way',          price: 88000 },
+                { id: 'way4',    name: '천장형 4way / 360',           price: 130000 },
+                { id: 'standM',  name: '중형 스탠드 에어컨',            price: 130000 },
+                { id: 'standL',  name: '대형 스탠드 에어컨',            price: 145000 },
+                { id: 'inquiry', name: '세탁기 · 건조기 · 매립덕트',    price: null, note: '별도 문의' }
+            ],
+
+            // 4. 세척 전·후 (비포 & 애프터) 사진 및 설명
+            // - 깃허브 저장소에 사진(예: fan-before.jpg, fan-after.jpg)을 올린 뒤
+            //   before: './fan-before.jpg', after: './fan-after.jpg' 처럼 파일명만 적으세요.
+            // - 비워두면('') 기본 일러스트 이미지가 자동으로 표시됩니다.
+            beforeAfter: [
+                {
+                    tabLabel: '1. 송풍팬 (악취·곰팡이)',
+                    title: '송풍팬 완전분해 세척',
+                    desc: '바람을 직접 내보내는 송풍팬 날개 사이의 검은 곰팡이와 묵은 먼지를 완전 분해 후 고압 살균 세척했습니다.',
+                    before: '',
+                    after: '',
+                    fallbackType: 'fan'
+                },
+                {
+                    tabLabel: '2. 열교환기 (냉각핀)',
+                    title: '열교환기 (냉각핀) 고압 세척',
+                    desc: '냉난방 효율을 떨어뜨리는 열교환기 핀 사이의 먼지와 세균을 전용 친환경 약품과 고압수로 씻어냈습니다.',
+                    before: '',
+                    after: '',
+                    fallbackType: 'coil'
+                },
+                {
+                    tabLabel: '3. 드레인 판넬 (물받이)',
+                    title: '드레인 판넬 (물받이) 살균 케어',
+                    desc: '천장 누수와 쿰쿰한 물비린내의 원인이 되는 물받이 슬라임과 물때를 깔끔하게 제거했습니다.',
+                    before: '',
+                    after: '',
+                    fallbackType: 'drain'
+                },
+                {
+                    tabLabel: '4. 에어컨 필터',
+                    title: '에어컨 필터 정밀 세척',
+                    desc: '공기 흡입구를 막고 있던 미세먼지를 제거해 바람 세기를 회복하고 실내 공기질을 쾌적하게 유지합니다.',
+                    before: '',
+                    after: '',
+                    fallbackType: 'filter'
+                }
+            ],
+
+            // 5. 기본 현장 고객 후기 (모든 방문자에게 고정으로 보이는 후기 — 추가/수정/삭제 자유)
+            reviews: [
+                {
+                    tag: '유치원·어린이집',
+                    author: '시흥 ○○어린이집 원장님',
+                    text: '아이들 하원 후 주말에 천장형 8대 한 번에 받았는데 분해된 내부 보고 놀랐어요. 세척 후 바람 냄새부터 다르고 전자세금계산서 처리도 깔끔했습니다.'
+                },
+                {
+                    tag: '상가·카페·사무실',
+                    author: '수원 ○○카페 점주님',
+                    text: '매장 영업 마감 후 야간에 작업해주셔서 영업 지장이 전혀 없었어요. 다른 업체에서 못 잡던 물 떨어짐 원인까지 엔지니어분이 바로 찾아주셨습니다.'
+                },
+                {
+                    tag: '가정집·입주 케어',
+                    author: '안산 ○○아파트 고객님',
+                    text: '벽걸이·스탠드 에어컨이랑 세탁기·건조기 같이 맡겼는데 전장부 방수 보양부터 마무리 정리까지 정말 꼼꼼해서 주변에도 추천했습니다.'
+                }
+            ],
+
+            // 6. [선택] 유튜브 현장 작업 영상
+            // - 비워두면([]) 화면에 아예 나타나지 않습니다.
+            // - 영상을 넣고 싶을 때 아래 주석(//)을 지우고 유튜브 링크를 붙여넣으세요. (일반 영상·쇼츠 모두 가능)
+            videos: [
+                // { title: '천장형 4way 완전분해 고압 세척 현장', url: 'https://youtu.be/영상주소' }
+            ]
+        };
+    </script>
+    <!-- =========================================================================
+         [★ 수정 구역 끝 — 아래 디자인/기능 코드는 건드리지 않으셔도 됩니다 ★]
+    ========================================================================= -->
+
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans KR & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome 아이콘 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', '"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#061224',
+                            900: '#0B1F3A',
+                            800: '#122E54',
+                            700: '#1B4275',
+                        },
+                        brand: {
+                            50: '#EFF6FF',
+                            100: '#DBEAFE',
+                            500: '#2563EB',
+                            600: '#1D63DC',
+                            700: '#174EB0',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            word-break: keep-all;
+            overflow-x: hidden;
+        }
+        .hero-pattern {
+            background-color: #0B1F3A;
+            background-image:
+                radial-gradient(at 85% 15%, rgba(29, 99, 220, 0.38) 0px, transparent 50%),
+                radial-gradient(at 10% 85%, rgba(14, 165, 233, 0.22) 0px, transparent 50%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        /* 이미지 비교 슬라이더 커스텀 */
+        .ba-container {
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            touch-action: none;
+        }
+        .ba-after-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 50%;
+            overflow: hidden;
+            border-right: 3px solid #ffffff;
+            box-shadow: 2px 0 12px rgba(0,0,0,0.3);
+        }
+        .ba-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: #1D63DC;
+            border: 3px solid #ffffff;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 pb-24 md:pb-0">
+
+    <!-- 토스트 알림 메시지 박스 -->
+    <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300">
+        <div class="bg-navy-900 text-white px-5 py-3 rounded-2xl shadow-2xl border border-brand-500/40 flex items-center gap-3 text-sm font-medium whitespace-nowrap">
+            <i class="fa-solid fa-circle-check text-sky-400 text-base"></i>
+            <span id="toast-message">완료되었습니다.</span>
+        </div>
+    </div>
+
+    <!-- 1. 상단 네비게이션 바 -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+            <!-- 상호명 (로고 이미지 설정 시 자동 표시, 기본은 깔끔한 텍스트) -->
+            <a href="#top" class="flex items-center gap-2.5 group">
+                <img id="header-logo-img" src="" alt="JM에어솔루션 로고" class="hidden h-9 w-auto object-contain">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span id="header-company-name" class="font-extrabold text-lg sm:text-xl text-navy-900 tracking-tight">JM에어솔루션</span>
+                        <span id="header-badge-text" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-brand-50 text-brand-600 border border-brand-200">
+                            삼성 공식 자격 엔지니어
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 font-medium leading-none mt-0.5 sm:hidden">삼성 공식 자격 엔지니어 직접 시공</p>
+                </div>
+            </a>
+
+            <!-- 우측 빠른 이동 메뉴 -->
+            <div class="flex items-center gap-2">
+                <a href="#price-section" class="hidden sm:inline-flex px-3 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition">
+                    기본 단가표
+                </a>
+                <a href="#quote-section" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-calculator"></i>
+                    <span>간편 견적</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. 첫 화면 (히어로 배너) -->
+    <section id="top" class="hero-pattern text-white relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-full h-16 bg-gradient-to-t from-slate-50 to-transparent pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-4 pt-10 pb-20 sm:pt-16 sm:pb-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- 좌측 텍스트 카피 -->
+                <div class="lg:col-span-7 text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-600/30 border border-sky-400/40 text-sky-200 text-xs sm:text-sm font-bold mb-5 shadow-inner">
+                        <i class="fa-solid fa-certificate text-sky-400"></i>
+                        <span>삼성 공식 설치·세척 자격 보유 엔지니어 직접 시공</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl font-black leading-[1.22] tracking-tight mb-4">
+                        단순 물청소가 아닙니다.<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-200 to-white">
+                            엔지니어의 완전분해 케어
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-200 text-sm sm:text-lg leading-relaxed mb-6 max-w-xl">
+                        아이들과 고객이 숨 쉬는 공기, 겉면만 닦아선 해결되지 않습니다.<br class="hidden sm:inline">
+                        <strong class="text-white font-bold">전 브랜드 냉난방기 · 세탁기 · 건조기 · 매립덕트</strong> 속까지 완벽 분해 살균하고 A/S 기술로 정밀 점검합니다.
+                    </p>
+
+                    <!-- 핵심 신뢰 3대 칩 -->
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-7 max-w-lg">
+                        <div class="glass-card rounded-2xl p-2.5 sm:p-3 text-center">
+                            <div class="text-sky-300 font-extrabold text-sm sm:text-base">100% 직영</div>
+                            <div class="text-[11px] sm:text-xs text-slate-300 mt-0.5">하청·일용직 없음</div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-2.5 sm:p-3 text-center">
+                            <div class="text-sky-300 font-extrabold text-sm sm:text-base">1개월 보증</div>
+                            <div class="text-[11px] sm:text-xs text-slate-300 mt-0.5">시공 과실 무상 A/S</div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-2.5 sm:p-3 text-center">
+                            <div class="text-sky-300 font-extrabold text-sm sm:text-base">B2B 완비</div>
+                            <div class="text-[11px] sm:text-xs text-slate-300 mt-0.5">세금계산서·야간작업</div>
+                        </div>
+                    </div>
+
+                    <!-- 즉시 행동 CTA 버튼 2개 -->
+                    <div class="flex flex-col sm:flex-row gap-3 max-w-lg">
+                        <a href="tel:01056429201" id="hero-call-btn" class="flex-1 py-4 px-6 rounded-2xl bg-brand-600 hover:bg-brand-500 active:scale-[0.99] text-white font-extrabold text-base shadow-lg shadow-brand-600/30 transition flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-phone-volume animate-pulse"></i>
+                            <span>전화로 바로 견적받기</span>
+                        </a>
+                        <button onclick="openInquiryModal()" class="flex-1 py-4 px-6 rounded-2xl bg-white hover:bg-slate-100 active:scale-[0.99] text-navy-900 font-extrabold text-base shadow-lg transition flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-comment-dots text-brand-600"></i>
+                            <span>문자·간편 견적 문의</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 우측 5단계 표준 공정 카드 -->
+                <div class="lg:col-span-5">
+                    <div class="glass-card rounded-3xl p-5 sm:p-6 shadow-2xl border border-white/20">
+                        <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/15">
+                            <div>
+                                <span class="text-xs font-bold text-sky-300 uppercase tracking-wider">ENGINEERING CARE</span>
+                                <h2 id="process-title" class="text-lg font-extrabold text-white mt-0.5">JM에어솔루션 5단계 표준 공정</h2>
+                            </div>
+                            <span class="w-10 h-10 rounded-2xl bg-brand-600/40 flex items-center justify-center text-sky-300">
+                                <i class="fa-solid fa-shield-halved text-lg"></i>
+                            </span>
+                        </div>
+                        <ul id="process-list" class="space-y-2.5 text-xs sm:text-sm text-slate-100">
+                            <!-- SITE_CONFIG.processSteps 로 자동 생성 -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 핵심 경쟁력 (4대 강점 카드) -->
+    <section class="max-w-5xl mx-auto px-4 py-12 sm:py-16">
+        <div class="text-center mb-8 sm:mb-10">
+            <span class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-600 text-xs font-extrabold mb-2">WHY JM AIR SOLUTION</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-navy-900">왜 JM에어솔루션일까요?</h2>
+            <p class="text-slate-500 text-sm sm:text-base mt-2">단순 청소 업체와 기술 엔지니어의 시공은 결과부터 다릅니다.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <!-- 강점 1 -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-brand-600">POINT 01</span>
+                        <h3 class="text-lg font-extrabold text-navy-900 mt-0.5">대표 엔지니어 100% 직접 시공</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mt-2">
+                            외주 하청이나 일용직 알바를 보내지 않습니다. 삼성 공식 설치·세척 자격을 보유한 대표 엔지니어가 상담부터 분해·세척·조립까지 직접 책임집니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 강점 2 -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-sky-600">POINT 02</span>
+                        <h3 class="text-lg font-extrabold text-navy-900 mt-0.5">수리(A/S) 기술 기반 안전 분해 & 점검</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mt-2">
+                            단순 세척만 하는 곳과 다릅니다. 기기 구조를 정확히 아는 엔지니어가 세척 전후 냉매·배수·전기 계통까지 함께 점검해 고장과 천장 누수를 예방합니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 강점 3 -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-spray-can-sparkles"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-emerald-600">POINT 03</span>
+                        <h3 class="text-lg font-extrabold text-navy-900 mt-0.5">전장부 완벽 보양 & 친환경 고압 살균</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mt-2">
+                            습기에 약한 메인보드와 모터는 빈틈없이 방수 보양 후 작업합니다. 유치원·어린이집·가정에서도 안심할 수 있는 친환경 세정제로 곰팡이를 제거합니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 강점 4 -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-indigo-600">POINT 04</span>
+                        <h3 class="text-lg font-extrabold text-navy-900 mt-0.5">작업 후 1개월 시공 과실 무상 보증</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mt-2">
+                            작업이 끝났다고 연락이 끊기지 않습니다. 시공 후 1개월 이내 세척·조립 과실로 인한 물 샘이나 이상 발생 시 무상으로 신속하게 재방문 조치해 드립니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 세척 전·후 비교 (비포 & 애프터 뷰어) -->
+    <section class="bg-white border-y border-slate-200/80 py-12 sm:py-16">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center mb-8">
+                <span class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-600 text-xs font-extrabold mb-2">BEFORE & AFTER</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-navy-900">
+                    보이지 않던 내부 곰팡이,<br class="sm:hidden"> 속까지 깨끗하게 씻어냈습니다
+                </h2>
+                <p class="text-slate-500 text-xs sm:text-sm mt-2">
+                    버튼을 누르거나 슬라이더를 좌우로 움직여 <strong class="text-navy-900">세척 전·후 차이</strong>를 직접 확인해 보세요.
+                </p>
+            </div>
+
+            <!-- 부위 선택 탭 (SITE_CONFIG.beforeAfter 로 자동 생성) -->
+            <div class="flex flex-wrap justify-center gap-2 mb-6" id="ba-tabs"></div>
+
+            <!-- 메인 비포/애프터 비교 카드 -->
+            <div class="bg-slate-50 rounded-3xl p-4 sm:p-6 border border-slate-200 shadow-sm max-w-3xl mx-auto">
+                <div class="flex items-center justify-between mb-3">
+                    <span id="ba-part-title" class="font-extrabold text-base sm:text-lg text-navy-900"></span>
+                    <div class="inline-flex rounded-xl bg-slate-200/80 p-1 text-xs font-bold">
+                        <button onclick="setBaViewMode('split')" id="mode-split-btn" class="px-2.5 py-1 rounded-lg bg-white text-navy-900 shadow-sm">나란히 보기</button>
+                        <button onclick="setBaViewMode('slider')" id="mode-slider-btn" class="px-2.5 py-1 rounded-lg text-slate-600">슬라이더 비교</button>
+                    </div>
+                </div>
+
+                <!-- 모드 A: 2열 나란히 보기 (기본값) -->
+                <div id="ba-split-view" class="grid grid-cols-2 gap-3 sm:gap-4">
+                    <div class="relative rounded-2xl overflow-hidden border border-slate-300 bg-slate-200 aspect-[4/3]">
+                        <img id="ba-before-img" src="" alt="세척 전" class="w-full h-full object-cover">
+                        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-800/90 text-white text-xs font-extrabold shadow">
+                            세척 전
+                        </span>
+                    </div>
+                    <div class="relative rounded-2xl overflow-hidden border-2 border-brand-600 bg-slate-200 aspect-[4/3]">
+                        <img id="ba-after-img" src="" alt="세척 후" class="w-full h-full object-cover">
+                        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-brand-600 text-white text-xs font-extrabold shadow">
+                            세척 후
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 모드 B: 드래그 슬라이더 비교 보기 -->
+                <div id="ba-slider-view" class="hidden">
+                    <div id="ba-slider-box" class="ba-container rounded-2xl border border-slate-300 aspect-[16/10] w-full cursor-ew-resize">
+                        <img id="slider-after-img" src="" alt="세척 후" class="w-full h-full object-cover block">
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-brand-600 text-white text-xs font-extrabold z-10">세척 후</span>
+                        <div id="slider-before-clip" class="ba-after-wrapper">
+                            <img id="slider-before-img" src="" alt="세척 전" class="w-full h-full object-cover block max-w-none">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-800/90 text-white text-xs font-extrabold">세척 전</span>
+                        </div>
+                        <div id="slider-handle" class="ba-handle z-20">
+                            <i class="fa-solid fa-arrows-left-right text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 부위별 설명 -->
+                <div class="mt-4 bg-white rounded-2xl p-3.5 border border-slate-200/80 flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-wind"></i>
+                    </div>
+                    <p id="ba-part-desc" class="text-xs sm:text-sm text-slate-700 font-medium leading-snug"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4-2. [선택] 유튜브 현장 작업 영상 섹션 (SITE_CONFIG.videos에 주소를 넣으면 자동 표시됨) -->
+    <section id="video-section" class="hidden max-w-5xl mx-auto px-4 pt-12 sm:pt-16">
+        <div class="text-center mb-8">
+            <span class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-600 text-xs font-extrabold mb-2">FIELD VIDEO</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-navy-900">현장 작업 영상</h2>
+            <p class="text-slate-500 text-xs sm:text-sm mt-2">실제 완전분해 및 고압 살균 세척 과정을 영상으로 확인해 보세요.</p>
+        </div>
+        <div id="video-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- 5. 실제 현장 고객 후기 섹션 (현장 후기·사례 등록 버튼 유지) -->
+    <section class="max-w-5xl mx-auto px-4 py-12 sm:py-16">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-600 text-xs font-extrabold mb-2">REAL REVIEWS</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-navy-900">수도권 상가와 유치원이<br class="sm:hidden"> 먼저 찾는 이유</h2>
+            </div>
+            <!-- 현장 후기·사례 등록 버튼 -->
+            <button onclick="openReviewModal()" class="self-start sm:self-auto px-4 py-2.5 rounded-2xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-2">
+                <i class="fa-solid fa-plus"></i>
+                <span>현장 후기·사례 등록</span>
+            </button>
+        </div>
+
+        <!-- 후기 카드 리스트 -->
+        <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5"></div>
+    </section>
+
+    <!-- 6. 투명한 기본 단가표 & B2B 맞춤 혜택 -->
+    <section id="price-section" class="bg-navy-900 text-white py-12 sm:py-16">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center mb-8">
+                <span class="inline-block px-3 py-1 rounded-full bg-brand-600/40 border border-sky-400/30 text-sky-300 text-xs font-extrabold mb-2">TRANSPARENT PRICING</span>
+                <h2 class="text-2xl sm:text-3xl font-black">JM에어솔루션 기본 단가 안내</h2>
+                <p class="text-slate-300 text-xs sm:text-sm mt-2">
+                    현장 상황에 따른 추가 비용은 작업 전 투명하게 사전 안내해 드립니다. (VAT 별도)
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- 좌측: 기본 단가표 -->
+                <div class="lg:col-span-7 bg-white text-slate-800 rounded-3xl overflow-hidden shadow-xl">
+                    <div class="bg-brand-600 text-white px-5 py-3.5 flex items-center justify-between">
+                        <span class="font-extrabold text-sm sm:text-base">서비스 품목별 표준 기본 단가</span>
+                        <span class="text-[11px] bg-white/20 px-2.5 py-0.5 rounded-full font-bold">1대 기준 / VAT 별도</span>
+                    </div>
+                    <div class="divide-y divide-slate-200" id="price-table-body"></div>
+                    <div class="bg-slate-50 px-5 py-3 text-[11px] sm:text-xs text-slate-500">
+                        ※ 기종·연식·설치 높이·오염도에 따라 금액이 변동될 수 있으며, 다수 대수 진행 시 특별 할인이 적용됩니다.
+                    </div>
+                </div>
+
+                <!-- 우측: B2B·다수 대수 특별 혜택 카드 -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="glass-card rounded-3xl p-6 border border-sky-400/30">
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-navy-950 text-xs font-black mb-3">
+                            <i class="fa-solid fa-star"></i> 다수 대수 · 기관 특별 혜택
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white leading-snug mb-4">
+                            3대 이상 동시 세척 시<br>
+                            <span class="text-sky-300">패키지 할인 + 실외기 기본 세척 지원</span>
+                        </h3>
+                        <ul class="space-y-3 text-sm text-slate-200">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-sky-400 mt-1"></i>
+                                <span><strong class="text-white">유치원·어린이집·학원 맞춤:</strong> 아이들 하원 후 야간 및 주말 집중 케어 가능</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-sky-400 mt-1"></i>
+                                <span><strong class="text-white">상가·카페·사무실 영업 배려:</strong> 영업 마감 시간대 맞춘 스케줄 조율</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-sky-400 mt-1"></i>
+                                <span><strong class="text-white">증빙 서류 100% 발행:</strong> 전자세금계산서 · 카드결제 · 현금영수증 완비</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 출장 가능 지역 카드 -->
+                    <div class="bg-navy-800 rounded-3xl p-5 border border-white/10">
+                        <div class="flex items-center gap-2 text-sky-300 font-extrabold text-sm mb-2">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>출장 가능 지역 안내</span>
+                        </div>
+                        <p id="service-area-text" class="text-white font-bold text-sm sm:text-base leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. 간편 실시간 견적 계산기 -->
+    <section id="quote-section" class="max-w-5xl mx-auto px-4 py-12 sm:py-16">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-lg max-w-3xl mx-auto">
+            <div class="text-center mb-6">
+                <span class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-600 text-xs font-extrabold mb-2">INSTANT ESTIMATE</span>
+                <h2 class="text-2xl font-black text-navy-900">10초 간편 예상 견적 계산기</h2>
+                <p class="text-slate-500 text-xs sm:text-sm mt-1">대수를 선택하시면 예상 금액과 다수 대수 할인 여부를 바로 확인하실 수 있습니다.</p>
+            </div>
+
+            <!-- 품목별 수량 선택 -->
+            <div id="calculator-items" class="space-y-2.5 mb-6"></div>
+
+            <!-- 예상 합계 결과 박스 -->
+            <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200 mb-5">
+                <div class="flex items-center justify-between text-sm text-slate-600 mb-1">
+                    <span>선택한 총 대수</span>
+                    <span class="font-extrabold text-navy-900"><span id="calc-total-count">0</span>대</span>
+                </div>
+                <div id="calc-discount-badge" class="hidden items-center gap-1.5 text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1.5 rounded-xl my-2 border border-emerald-200">
+                    <i class="fa-solid fa-gift"></i>
+                    <span>3대 이상 다수 대수 할인 + 실외기 기본 세척 서비스 대상입니다!</span>
+                </div>
+                <div class="flex items-baseline justify-between pt-2 border-t border-slate-200 mt-2">
+                    <span class="font-extrabold text-navy-900 text-sm sm:text-base">예상 기본 금액 (VAT 별도)</span>
+                    <div class="text-right">
+                        <span id="calc-total-price-wrap">
+                            <span id="calc-total-price" class="text-2xl sm:text-3xl font-black text-brand-600">0</span>
+                            <span id="calc-total-unit" class="text-sm font-bold text-navy-900">원 ~</span>
+                        </span>
+                        <div id="calc-inquiry-note" class="hidden text-xs font-bold text-amber-600 mt-0.5">+ 별도 문의 품목 포함</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 견적 내용 그대로 문의하기 버튼 -->
+            <button onclick="sendCalculatedQuote()" class="w-full py-4 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-base shadow-md transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>선택한 내역으로 바로 상담 신청하기</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="bg-navy-950 text-slate-400 py-10 px-4 border-t border-white/10">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+            <div>
+                <div class="flex items-center gap-2 text-white font-extrabold text-lg mb-2">
+                    <span id="footer-company-name">JM에어솔루션</span>
+                    <span class="text-xs font-bold px-2 py-0.5 rounded bg-brand-600 text-white">삼성 공식 자격 엔지니어</span>
+                </div>
+                <p class="text-xs leading-relaxed">
+                    전 브랜드 냉난방기 · 시스템에어컨 · 세탁기 · 건조기 · 매립덕트 완전분해 살균 세척 및 A/S 점검<br>
+                    출장 지역 : <span id="footer-service-area"></span>
+                </p>
+            </div>
+            <div class="text-left sm:text-right">
+                <p class="text-xs text-slate-400">직통 상담 및 현장 견적 문의</p>
+                <a href="tel:01056429201" id="footer-phone-link" class="text-xl font-black text-white hover:text-sky-400 transition block mt-0.5">
+                    010-5642-9201
+                </a>
+                <p class="text-[11px] text-slate-500 mt-1">연중무휴 · 야간/주말 작업 상담 가능</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 모바일 하단 고정 플로팅 문의 바 -->
+    <div class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 p-2.5 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] md:hidden">
+        <div class="grid grid-cols-2 gap-2.5 max-w-lg mx-auto">
+            <a href="tel:01056429201" id="floating-call-btn" class="py-3 px-4 rounded-xl bg-navy-900 active:bg-navy-800 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow">
+                <i class="fa-solid fa-phone text-sky-400"></i>
+                <span>전화 상담</span>
+            </a>
+            <button onclick="openInquiryModal()" class="py-3 px-4 rounded-xl bg-brand-600 active:bg-brand-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow">
+                <i class="fa-solid fa-comment-sms"></i>
+                <span>문자·견적 문의</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 모달 1: 간편 문자·상담 문의 모달 -->
+    <div id="inquiry-modal" onclick="handleBackdropClick(event, 'inquiry-modal')" class="fixed inset-0 z-50 hidden bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl relative">
+            <button onclick="closeInquiryModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-xl font-black text-navy-900 mb-1">간편 상담 및 견적 문의</h3>
+            <p class="text-xs text-slate-500 mb-4">내용을 작성하시면 문자 발송 또는 문의 내용 복사로 바로 접수됩니다.</p>
+
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">지역 / 상호명 (또는 고객명)</label>
+                    <input type="text" id="inq-name" placeholder="예: 시흥 목감동 ○○어린이집" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">희망 품목 및 대수</label>
+                    <textarea id="inq-content" rows="3" placeholder="예: 천장형 4way 5대, 스탠드 1대 세척 문의드립니다." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-600"></textarea>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 mt-5">
+                <button onclick="submitSmsInquiry()" class="py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-comment-sms"></i>
+                    <span>문자 바로 보내기</span>
+                </button>
+                <button onclick="copyInquiryText()" class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-extrabold text-sm flex items-center justify-center gap-1.5">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>문구 복사하기</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 모달 2: 현장 후기·사례 등록 모달 -->
+    <div id="review-modal" onclick="handleBackdropClick(event, 'review-modal')" class="fixed inset-0 z-50 hidden bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl relative">
+            <button onclick="closeReviewModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-xl font-black text-navy-900 mb-1">현장 후기 · 시공 사례 등록</h3>
+            <p class="text-xs text-slate-500 mb-4">실제 시공 받으신 후기나 현장 사례를 남겨주시면 카드에 바로 반영됩니다.</p>
+
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">구분 태그</label>
+                    <select id="rev-tag" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-600">
+                        <option value="유치원·어린이집">유치원·어린이집</option>
+                        <option value="상가·카페·사무실">상가·카페·사무실</option>
+                        <option value="가정집·입주 케어">가정집·입주 케어</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">고객 표기 (예: 시흥 ○○어린이집 원장님)</label>
+                    <input type="text" id="rev-author" placeholder="예: 시흥 물왕동 ○○카페 점주님" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">후기 / 시공 내용</label>
+                    <textarea id="rev-text" rows="3" placeholder="예: 천장형 시스템에어컨 4대 완전분해 세척 받았습니다. 곰팡이 냄새가 싹 사라졌어요." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-600"></textarea>
+                </div>
+            </div>
+
+            <button onclick="addNewReview()" class="w-full mt-5 py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-extrabold text-sm">
+                카드에 등록하기
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const USER_REVIEWS_KEY = 'jm_air_user_reviews_v1';
+        let currentBaIndex = 0;
+        let quoteCounts = {};
+        let toastTimer = null;
+
+        // 안전한 HTML 텍스트 출력 (XSS 방지)
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            box.classList.remove('hidden');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
+        }
+
+        // 모달 바깥 영역 클릭 시 닫기
+        function handleBackdropClick(event, modalId) {
+            if (event.target.id === modalId) {
+                document.getElementById(modalId).classList.add('hidden');
+            }
+        }
+
+        // 기본 SVG 일러스트 (실제 사진을 아직 넣지 않았을 때 자동 표시)
+        function createPartSvg(type, state) {
+            const isBefore = state === 'before';
+            const bg = isBefore ? '#334155' : '#0F294A';
+            const accent = isBefore ? '#78716C' : '#38BDF8';
+            const dust = isBefore
+                ? '<circle cx="150" cy="110" r="45" fill="#57534E" opacity="0.65"/><circle cx="240" cy="170" r="55" fill="#44403C" opacity="0.7"/><circle cx="190" cy="145" r="30" fill="#292524" opacity="0.6"/>'
+                : '<circle cx="260" cy="90" r="18" fill="#BAE6FD" opacity="0.5"/><path d="M255 90 L265 90 M260 85 L260 95" stroke="#FFFFFF" stroke-width="2.5"/>';
+            const titleMap = {
+                fan: isBefore ? '송풍팬 곰팡이·먼지 오염' : '송풍팬 고압 살균 완료',
+                coil: isBefore ? '열교환기 냉각핀 묵은 때' : '열교환기 핀 세척 완료',
+                drain: isBefore ? '드레인 판넬 물때·슬라임' : '드레인 판넬 살균 세척 완료',
+                filter: isBefore ? '필터 미세먼지 막힘 상태' : '필터 세척 후 통기성 회복'
+            };
+            const label = titleMap[type] || (isBefore ? '세척 전 상태' : '세척 후 완료');
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+                    <rect width="400" height="300" fill="${bg}"/>
+                    <g stroke="${accent}" stroke-width="3" fill="none" opacity="0.85">
+                        <circle cx="200" cy="140" r="78"/>
+                        <circle cx="200" cy="140" r="52"/>
+                        <circle cx="200" cy="140" r="24"/>
+                        <line x1="122" y1="140" x2="278" y2="140"/>
+                        <line x1="200" y1="62" x2="200" y2="218"/>
+                        <line x1="145" y1="85" x2="255" y2="195"/>
+                        <line x1="255" y1="85" x2="145" y2="195"/>
+                    </g>
+                    ${dust}
+                    <rect x="40" y="242" width="320" height="36" rx="10" fill="rgba(0,0,0,0.45)"/>
+                    <text x="200" y="265" font-family="sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">${label}</text>
+                </svg>
+            `;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        // 1. 기본 업체 정보 및 연락처 반영
+        function renderBaseInfo() {
+            document.getElementById('header-company-name').textContent = SITE_CONFIG.companyName;
+            document.getElementById('header-badge-text').textContent = SITE_CONFIG.badgeText;
+            document.getElementById('footer-company-name').textContent = SITE_CONFIG.companyName;
+            document.getElementById('service-area-text').textContent = SITE_CONFIG.serviceArea;
+            document.getElementById('footer-service-area').textContent = SITE_CONFIG.serviceArea;
+
+            // 로고 이미지가 설정되어 있으면 표시
+            if (SITE_CONFIG.logoImage && SITE_CONFIG.logoImage.trim() !== '') {
+                const logoEl = document.getElementById('header-logo-img');
+                logoEl.src = SITE_CONFIG.logoImage.trim();
+                logoEl.classList.remove('hidden');
+            }
+
+            // 전화번호 링크 동기화
+            const telHref = 'tel:' + SITE_CONFIG.phone.replace(/[^0-9]/g, '');
+            document.getElementById('hero-call-btn').href = telHref;
+            document.getElementById('floating-call-btn').href = telHref;
+            const footerLink = document.getElementById('footer-phone-link');
+            footerLink.href = telHref;
+            footerLink.textContent = SITE_CONFIG.phone;
+        }
+
+        // 2. 표준 공정 단계 렌더링 (개수에 맞춰 '5단계 표준 공정' 자동 반영)
+        function renderProcessSteps() {
+            const steps = SITE_CONFIG.processSteps || [];
+            document.getElementById('process-title').textContent = `${SITE_CONFIG.companyName} ${steps.length}단계 표준 공정`;
+            document.getElementById('process-list').innerHTML = steps.map((step, i) => `
+                <li class="flex items-center gap-2.5 bg-white/5 px-3 py-2 rounded-xl">
+                    <span class="w-5 h-5 rounded-full bg-brand-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0">${i + 1}</span>
+                    <span>${escapeHtml(step)}</span>
+                </li>
+            `).join('');
+        }
+
+        // 3. 비포/애프터 탭 및 이미지 렌더링
+        function renderBaTabs() {
+            const tabWrap = document.getElementById('ba-tabs');
+            tabWrap.innerHTML = SITE_CONFIG.beforeAfter.map((part, idx) => `
+                <button onclick="selectBaPart(${idx})" class="ba-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                    ${escapeHtml(part.tabLabel)}
+                </button>
+            `).join('');
+        }
+
+        function setImgWithFallback(imgEl, customSrc, fallbackType, state) {
+            const fallback = createPartSvg(fallbackType, state);
+            imgEl.onerror = function() {
+                this.onerror = null;
+                this.src = fallback;
+            };
+            imgEl.src = (customSrc && customSrc.trim() !== '') ? customSrc.trim() : fallback;
+        }
+
+        function selectBaPart(idx) {
+            currentBaIndex = idx;
+            const part = SITE_CONFIG.beforeAfter[idx];
+            if (!part) return;
+
+            document.getElementById('ba-part-title').textContent = part.title;
+            document.getElementById('ba-part-desc').textContent = part.desc;
+
+            setImgWithFallback(document.getElementById('ba-before-img'), part.before, part.fallbackType, 'before');
+            setImgWithFallback(document.getElementById('ba-after-img'), part.after, part.fallbackType, 'after');
+            setImgWithFallback(document.getElementById('slider-before-img'), part.before, part.fallbackType, 'before');
+            setImgWithFallback(document.getElementById('slider-after-img'), part.after, part.fallbackType, 'after');
+
+            document.querySelectorAll('.ba-tab-btn').forEach((btn, i) => {
+                if (i === idx) {
+                    btn.className = 'ba-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold bg-navy-900 text-white shadow-sm transition';
+                } else {
+                    btn.className = 'ba-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+                }
+            });
+            syncSliderImageWidth();
+        }
+
+        function setBaViewMode(mode) {
+            const splitView = document.getElementById('ba-split-view');
+            const sliderView = document.getElementById('ba-slider-view');
+            const splitBtn = document.getElementById('mode-split-btn');
+            const sliderBtn = document.getElementById('mode-slider-btn');
+
+            if (mode === 'split') {
+                splitView.classList.remove('hidden');
+                sliderView.classList.add('hidden');
+                splitBtn.className = 'px-2.5 py-1 rounded-lg bg-white text-navy-900 shadow-sm';
+                sliderBtn.className = 'px-2.5 py-1 rounded-lg text-slate-600';
+            } else {
+                splitView.classList.add('hidden');
+                sliderView.classList.remove('hidden');
+                sliderBtn.className = 'px-2.5 py-1 rounded-lg bg-white text-navy-900 shadow-sm';
+                splitBtn.className = 'px-2.5 py-1 rounded-lg text-slate-600';
+                syncSliderImageWidth();
+            }
+        }
+
+        function syncSliderImageWidth() {
+            const box = document.getElementById('ba-slider-box');
+            const beforeImg = document.getElementById('slider-before-img');
+            if (box && beforeImg && box.offsetWidth > 0) {
+                beforeImg.style.width = box.offsetWidth + 'px';
+            }
+        }
+
+        function initBaSlider() {
+            const box = document.getElementById('ba-slider-box');
+            const clip = document.getElementById('slider-before-clip');
+            const handle = document.getElementById('slider-handle');
+            let dragging = false;
+
+            const move = (clientX) => {
+                const rect = box.getBoundingClientRect();
+                let x = clientX - rect.left;
+                x = Math.max(0, Math.min(x, rect.width));
+                const pct = (x / rect.width) * 100;
+                clip.style.width = pct + '%';
+                handle.style.left = pct + '%';
+            };
+
+            box.addEventListener('mousedown', (e) => { dragging = true; move(e.clientX); });
+            window.addEventListener('mouseup', () => dragging = false);
+            window.addEventListener('mousemove', (e) => { if (dragging) move(e.clientX); });
+
+            box.addEventListener('touchstart', (e) => { dragging = true; move(e.touches[0].clientX); }, { passive: true });
+            window.addEventListener('touchend', () => dragging = false);
+            box.addEventListener('touchmove', (e) => { if (dragging) move(e.touches[0].clientX); }, { passive: true });
+            window.addEventListener('resize', syncSliderImageWidth);
+        }
+
+        // 4. 유튜브 영상 렌더링 (SITE_CONFIG.videos가 비어있지 않을 때만 표시)
+        function extractYouTubeId(url) {
+            if (!url) return null;
+            const patterns = [
+                /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/
+            ];
+            for (const regex of patterns) {
+                const match = url.match(regex);
+                if (match && match[1]) return match[1];
+            }
+            return null;
+        }
+
+        function renderVideos() {
+            const validVideos = (SITE_CONFIG.videos || [])
+                .map(v => ({ title: v.title, id: extractYouTubeId(v.url) }))
+                .filter(v => v.id);
+
+            if (validVideos.length === 0) return;
+
+            const section = document.getElementById('video-section');
+            const grid = document.getElementById('video-grid');
+            section.classList.remove('hidden');
+
+            grid.innerHTML = validVideos.map(v => `
+                <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm">
+                    <div class="aspect-video w-full bg-slate-900">
+                        <iframe
+                            src="https://www.youtube.com/embed/${v.id}"
+                            title="${escapeHtml(v.title || '현장 작업 영상')}"
+                            class="w-full h-full"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    ${v.title ? `<div class="px-4 py-3 font-extrabold text-sm text-navy-900">${escapeHtml(v.title)}</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        // 5. 현장 후기 렌더링 & 등록 기능
+        function getUserSavedReviews() {
+            try {
+                const raw = localStorage.getItem(USER_REVIEWS_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function renderReviews() {
+            const grid = document.getElementById('reviews-grid');
+            const allReviews = [...getUserSavedReviews(), ...(SITE_CONFIG.reviews || [])];
+
+            grid.innerHTML = allReviews.map(rev => `
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between relative">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-600 text-xs font-extrabold">${escapeHtml(rev.tag)}</span>
+                            <div class="flex text-amber-400 text-xs gap-0.5">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed font-medium">"${escapeHtml(rev.text)}"</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-navy-900">— ${escapeHtml(rev.author)}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openReviewModal() { document.getElementById('review-modal').classList.remove('hidden'); }
+        function closeReviewModal() { document.getElementById('review-modal').classList.add('hidden'); }
+
+        function addNewReview() {
+            const tag = document.getElementById('rev-tag').value;
+            const author = document.getElementById('rev-author').value.trim();
+            const text = document.getElementById('rev-text').value.trim();
+
+            if (!author || !text) {
+                showToast('고객 표기와 후기 내용을 모두 입력해 주세요.');
+                return;
+            }
+
+            const saved = getUserSavedReviews();
+            saved.unshift({ id: Date.now(), tag, author, text });
+            try {
+                localStorage.setItem(USER_REVIEWS_KEY, JSON.stringify(saved));
+            } catch (e) {
+                // 저장 공간 제한 시에도 현재 화면에는 표시되도록 무시
+            }
+
+            renderReviews();
+            document.getElementById('rev-author').value = '';
+            document.getElementById('rev-text').value = '';
+            closeReviewModal();
+            showToast('새 현장 후기가 등록되었습니다.');
+        }
+
+        // 6. 단가표 & 10초 간편 견적 계산기 렌더링
+        function renderPricesAndCalc() {
+            const tbody = document.getElementById('price-table-body');
+            const calcWrap = document.getElementById('calculator-items');
+
+            tbody.innerHTML = SITE_CONFIG.prices.map(item => {
+                const isInquiry = item.price === null || item.price === undefined;
+                const priceLabel = isInquiry
+                    ? `<span class="font-black text-sm sm:text-base text-amber-600 bg-amber-50 px-3 py-1 rounded-xl border border-amber-200">${escapeHtml(item.note || '별도 문의')}</span>`
+                    : `<span class="font-black text-base sm:text-lg text-brand-600">${Number(item.price).toLocaleString()}원 ~</span>`;
+
+                return `
+                    <div class="px-5 py-3.5 flex items-center justify-between hover:bg-slate-50 transition">
+                        <span class="font-bold text-sm sm:text-base text-navy-900">${escapeHtml(item.name)}</span>
+                        <div class="flex items-center gap-2">${priceLabel}</div>
+                    </div>
+                `;
+            }).join('');
+
+            calcWrap.innerHTML = SITE_CONFIG.prices.map(item => {
+                const count = quoteCounts[item.id] || 0;
+                const isInquiry = item.price === null || item.price === undefined;
+                const subText = isInquiry
+                    ? (item.note || '별도 문의')
+                    : `기본 ${Number(item.price).toLocaleString()}원 ~`;
+
+                return `
+                    <div class="flex items-center justify-between p-3.5 rounded-2xl border ${count > 0 ? 'border-brand-500 bg-brand-50/40' : 'border-slate-200 bg-white'} transition">
+                        <div>
+                            <div class="font-extrabold text-sm text-navy-900">${escapeHtml(item.name)}</div>
+                            <div class="text-xs ${isInquiry ? 'text-amber-600 font-bold' : 'text-slate-500'}">${escapeHtml(subText)}</div>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <button onclick="changeQuoteCount('${item.id}', -1)" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-black flex items-center justify-center">-</button>
+                            <span class="w-6 text-center font-extrabold text-sm text-navy-900">${count}</span>
+                            <button onclick="changeQuoteCount('${item.id}', 1)" class="w-8 h-8 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-black flex items-center justify-center">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            updateCalculatorTotal();
+        }
+
+        function changeQuoteCount(id, delta) {
+            const cur = quoteCounts[id] || 0;
+            quoteCounts[id] = Math.max(0, cur + delta);
+            renderPricesAndCalc();
+        }
+
+        function updateCalculatorTotal() {
+            let totalCount = 0;
+            let totalPrice = 0;
+            let hasInquiryItem = false;
+
+            SITE_CONFIG.prices.forEach(item => {
+                const c = quoteCounts[item.id] || 0;
+                if (c > 0) {
+                    totalCount += c;
+                    if (item.price === null || item.price === undefined) {
+                        hasInquiryItem = true;
+                    } else {
+                        totalPrice += c * Number(item.price);
+                    }
+                }
+            });
+
+            document.getElementById('calc-total-count').textContent = totalCount;
+
+            const priceEl = document.getElementById('calc-total-price');
+            const unitEl = document.getElementById('calc-total-unit');
+            const inquiryNoteEl = document.getElementById('calc-inquiry-note');
+
+            if (totalPrice === 0 && hasInquiryItem) {
+                priceEl.textContent = '별도 문의';
+                unitEl.classList.add('hidden');
+                inquiryNoteEl.classList.add('hidden');
+            } else {
+                priceEl.textContent = totalPrice.toLocaleString();
+                unitEl.classList.remove('hidden');
+                if (hasInquiryItem) {
+                    inquiryNoteEl.classList.remove('hidden');
+                } else {
+                    inquiryNoteEl.classList.add('hidden');
+                }
+            }
+
+            const badge = document.getElementById('calc-discount-badge');
+            if (totalCount >= 3) {
+                badge.classList.remove('hidden');
+                badge.classList.add('flex');
+            } else {
+                badge.classList.add('hidden');
+                badge.classList.remove('flex');
+            }
+        }
+
+        function sendCalculatedQuote() {
+            const lines = [];
+            let totalPrice = 0;
+            let hasInquiryItem = false;
+
+            SITE_CONFIG.prices.forEach(item => {
+                const c = quoteCounts[item.id] || 0;
+                if (c > 0) {
+                    const isInquiry = item.price === null || item.price === undefined;
+                    if (isInquiry) {
+                        hasInquiryItem = true;
+                        lines.push(`${item.name} ${c}대 (별도 문의)`);
+                    } else {
+                        totalPrice += c * Number(item.price);
+                        lines.push(`${item.name} ${c}대`);
+                    }
+                }
+            });
+
+            let priceSummary = '';
+            if (totalPrice > 0 && hasInquiryItem) {
+                priceSummary = `${totalPrice.toLocaleString()}원~ (+ 별도 문의 품목 포함)`;
+            } else if (totalPrice > 0) {
+                priceSummary = `${totalPrice.toLocaleString()}원~`;
+            } else if (hasInquiryItem) {
+                priceSummary = '별도 문의';
+            }
+
+            const summary = lines.length > 0
+                ? `[${SITE_CONFIG.companyName} 간편 견적 문의]\n선택 품목: ${lines.join(', ')}\n예상 기본 금액: ${priceSummary}`
+                : '냉난방기/가전 완전분해 세척 견적 문의드립니다.';
+
+            document.getElementById('inq-content').value = summary;
+            openInquiryModal();
+        }
+
+        // 7. 상담 모달 및 문자/복사 기능 (아이폰·안드로이드 호환)
+        function openInquiryModal() { document.getElementById('inquiry-modal').classList.remove('hidden'); }
+        function closeInquiryModal() { document.getElementById('inquiry-modal').classList.add('hidden'); }
+
+        function buildInquiryMessage() {
+            const name = document.getElementById('inq-name').value.trim();
+            const content = document.getElementById('inq-content').value.trim();
+            return `${name ? '[지역/상호: ' + name + ']\n' : ''}${content || SITE_CONFIG.companyName + ' 세척 견적 문의드립니다.'}`;
+        }
+
+        function submitSmsInquiry() {
+            const msg = encodeURIComponent(buildInquiryMessage());
+            const phone = SITE_CONFIG.phone.replace(/[^0-9]/g, '');
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+            const sep = isIOS ? '&' : '?';
+            window.location.href = `sms:${phone}${sep}body=${msg}`;
+        }
+
+        function copyInquiryText() {
+            const text = buildInquiryMessage();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast('문의 내용이 복사되었습니다. 문자나 카톡에 붙여넣기 하세요!'))
+                    .catch(() => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('문의 내용이 복사되었습니다. 문자나 카톡에 붙여넣기 하세요!');
+        }
+
+        // ESC 키로 열려있는 모달 닫기
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeInquiryModal();
+                closeReviewModal();
+            }
+        });
+
+        // 초기 실행
+        window.onload = function() {
+            renderBaseInfo();
+            renderProcessSteps();
+            renderBaTabs();
+            selectBaPart(0);
+            initBaSlider();
+            renderVideos();
+            renderReviews();
+            renderPricesAndCalc();
+        };
+    </script>
+</body>
+</html>

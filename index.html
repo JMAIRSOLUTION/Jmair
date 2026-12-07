@@ -27,7 +27,7 @@
             // [로고 이미지 설정]
             // 로고 없이 글자만 쓰시려면 '' 그대로 두세요.
             // 나중에 깃허브에 logo.png 파일을 올리셨다면 './logo.png' 로 적으시면 로고가 표시됩니다.
-            logoImage: '',
+            logoImage: 'logo.png',
 
             // 2. 표준 공정 단계
             // 항목을 추가하거나 빼면 제목의 "5단계 표준 공정" 숫자도 자동으로 바뀝니다.
@@ -421,30 +421,19 @@
             <div class="bg-slate-50 rounded-3xl p-4 sm:p-6 border border-slate-200 shadow-sm max-w-3xl mx-auto">
                 <div class="flex items-center justify-between mb-3">
                     <span id="ba-part-title" class="font-extrabold text-base sm:text-lg text-navy-900"></span>
-                    <div class="inline-flex rounded-xl bg-slate-200/80 p-1 text-xs font-bold">
-                        <button onclick="setBaViewMode('split')" id="mode-split-btn" class="px-2.5 py-1 rounded-lg bg-white text-navy-900 shadow-sm">나란히 보기</button>
-                        <button onclick="setBaViewMode('slider')" id="mode-slider-btn" class="px-2.5 py-1 rounded-lg text-slate-600">슬라이더 비교</button>
-                    </div>
+                    <span class="text-xs font-bold text-brand-600 bg-brand-50 px-2.5 py-1 rounded-xl border border-brand-200">
+                        ← 좌우로 밀어서 비교 →
+                    </span>
                 </div>
 
-                <!-- 모드 A: 2열 나란히 보기 (기본값) -->
-                <div id="ba-split-view" class="grid grid-cols-2 gap-3 sm:gap-4">
-                    <div class="relative rounded-2xl overflow-hidden border border-slate-300 bg-slate-200 aspect-[4/3]">
-                        <img id="ba-before-img" src="" alt="세척 전" class="w-full h-full object-cover">
-                        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-800/90 text-white text-xs font-extrabold shadow">
-                            세척 전
-                        </span>
-                    </div>
-                    <div class="relative rounded-2xl overflow-hidden border-2 border-brand-600 bg-slate-200 aspect-[4/3]">
-                        <img id="ba-after-img" src="" alt="세척 후" class="w-full h-full object-cover">
-                        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-brand-600 text-white text-xs font-extrabold shadow">
-                            세척 후
-                        </span>
-                    </div>
+                <!-- 숨김 처리 (스크립트 호환 유지용) -->
+                <div id="ba-split-view" class="hidden">
+                    <img id="ba-before-img" src="" alt="세척 전">
+                    <img id="ba-after-img" src="" alt="세척 후">
                 </div>
 
-                <!-- 모드 B: 드래그 슬라이더 비교 보기 -->
-                <div id="ba-slider-view" class="hidden">
+                <!-- 드래그 슬라이더 비교 보기 (기본 노출) -->
+                <div id="ba-slider-view">
                     <div id="ba-slider-box" class="ba-container rounded-2xl border border-slate-300 aspect-[16/10] w-full cursor-ew-resize">
                         <img id="slider-after-img" src="" alt="세척 후" class="w-full h-full object-cover block">
                         <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-brand-600 text-white text-xs font-extrabold z-10">세척 후</span>
